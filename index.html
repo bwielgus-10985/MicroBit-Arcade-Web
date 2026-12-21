@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141715">
-  <meta name="description" content="MicroBit-Arcade — ranking refleksu. Dwa przyciski, trzy szanse i Twój najlepszy wynik.">
+  <meta name="description" content="MicroBit-Arcade — ranking refleksu. Dwa przyciski, trzy szanse i ranking najlepszych rozgrywek.">
   <title>MicroBit-Arcade · Ranking</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -50,7 +50,7 @@
 
       <section id="ranking" class="ranking" aria-labelledby="ranking-title">
         <div class="section-head">
-          <div><p class="eyebrow">TABLICA WYNIKÓW</p><h2 id="ranking-title">Najlepsza dziesiątka<span class="accent">.</span></h2></div>
+          <div><p class="eyebrow">TABLICA WYNIKÓW</p><h2 id="ranking-title">TOP 10 miejsc<span class="accent">.</span></h2></div>
           <button id="refresh" class="refresh" type="button"><span aria-hidden="true">↻</span> Odśwież</button>
         </div>
         <div class="ranking-meta"><span><span id="connection-dot" class="status-dot muted"></span><span id="connection">Łączenie z rankingiem</span></span><span id="updated">Odświeżanie co 30 s</span></div>
@@ -62,14 +62,14 @@
           </table>
           <div id="empty" class="empty" hidden><span aria-hidden="true">[ _ ]</span><h3>Tu zaczyna się rywalizacja.</h3><p>Pierwsza rozgrywka otworzy ranking. Powodzenia!</p></div>
         </div>
-        <p id="ranking-note" class="ranking-note">Jeden gracz, jeden rekord. Przy remisie wygrywa wynik zapisany wcześniej.</p>
+        <p id="ranking-note" class="ranking-note">Maksymalnie 5 najlepszych rozgrywek każdego gracza. Remisy zajmują to samo miejsce; wszystkie wyniki z miejsc 1–10 są wyświetlane.</p>
       </section>
 
       <section id="zasady" class="rules" aria-labelledby="rules-title">
         <div class="rules-title"><p class="eyebrow">PROSTE ZASADY</p><h2 id="rules-title">Liczy się<br>następna reakcja.</h2></div>
         <div class="rule"><span class="rule-number">01</span><h3>Wciśnij A + B</h3><p>Uruchom grę na micro:bicie. Każda rozgrywka to nowa szansa na rekord.</p></div>
         <div class="rule"><span class="rule-number">02</span><h3>Podążaj za strzałką</h3><p>W lewo? Przycisk A. W prawo? Przycisk B. Dobra odpowiedź daje jeden punkt.</p></div>
-        <div class="rule"><span class="rule-number">03</span><h3>Masz trzy szanse</h3><p>Błąd lub spóźnienie kosztuje szansę. Im więcej punktów, tym szybsze tempo.</p></div>
+        <div class="rule"><span class="rule-number">03</span><h3>Masz trzy szanse</h3><p>Błąd lub spóźnienie kosztuje szansę. Tempo łagodnie rośnie co 25 punktów, do minimum 1,2 s na reakcję.</p></div>
       </section>
     </main>
     <footer><span>microbit/arcade <span class="footer-dim">· projekt akademicki</span></span><span>Mała płytka. Duża rywalizacja. <span class="accent">↗</span></span></footer>
