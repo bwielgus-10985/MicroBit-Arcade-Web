@@ -12,10 +12,10 @@ function render(values) {
   const fragment = document.createDocumentFragment();
   values.forEach((value, index) => {
     const row = document.createElement('tr');
-    if (index === 0) row.className = 'first';
+    if (value.place === 1) row.className = 'first';
     const place = document.createElement('td');
     place.className = 'place';
-    place.textContent = String(index + 1).padStart(2, '0');
+    place.textContent = String(value.place).padStart(2, '0');
     const player = document.createElement('td');
     player.className = 'player';
     const avatar = document.createElement('span');
@@ -23,6 +23,12 @@ function render(values) {
     avatar.textContent = [...value.nickname][0].toLocaleUpperCase('pl-PL');
     avatar.setAttribute('aria-hidden', 'true');
     player.append(avatar, document.createTextNode(value.nickname));
+    if (value.player_id) {
+      const id = document.createElement('span');
+      id.className = 'player-id';
+      id.textContent = 'ID ' + value.player_id;
+      player.append(id);
+    }
     const score = document.createElement('td');
     score.className = 'points';
     score.textContent = value.score.toLocaleString('pl-PL');
@@ -32,6 +38,7 @@ function render(values) {
     time.dateTime = value.created_at;
     time.textContent = new Date(value.created_at).toLocaleString('pl-PL', {
       day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+      timeZone: 'Europe/Warsaw',
     });
     date.append(time);
     row.append(place, player, score, date);
@@ -51,7 +58,9 @@ async function refresh() {
     render(values);
     lastSuccess = true;
     status.className = 'notice';
-    status.textContent = config.local ? 'Tryb demonstracyjny · wyniki z symulatora, lokalna baza danych.' : '';
+    status.textContent = values.some(v => v.legacy)
+      ? 'Tryb zgodności: wyświetlamy stary ranking. Pełny ranking z remisami zostanie aktywowany po wdrożeniu leaderboard_v2 w Supabase.'
+      : (config.local ? 'Tryb demonstracyjny · wyniki z symulatora, lokalna baza danych.' : '');
     $('connection').textContent = config.local ? 'Demonstracja lokalna' : 'Ranking online';
     $('connection-dot').classList.remove('muted');
     $('updated').textContent = `Aktualizacja: ${new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
