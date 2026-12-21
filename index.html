@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141715">
+  <meta name="description" content="MicroBit-Arcade — ranking refleksu. Dwa przyciski, trzy szanse i Twój najlepszy wynik.">
+  <title>MicroBit-Arcade · Ranking</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#ranking">Przejdź do rankingu</a>
+  <div class="shell">
+    <header class="header">
+      <a class="brand" href="./" aria-label="MicroBit-Arcade, strona główna">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 2h7v7H2zm11 0h7v7h-7zm11 0h7v7h-7zM2 13h7v7H2zm22 0h7v7h-7zM2 24h7v7H2zm11 0h7v7h-7zm11 0h7v7h-7z" fill="currentColor"/></svg>
+        <span>microbit<span class="brand-light">/arcade</span></span>
+      </a>
+      <span class="header-label">DWA PRZYCISKI. PEŁNE SKUPIENIE.</span>
+      <a class="nav-link" href="#zasady">Jak grać <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> MICRO:BIT REACTION CHALLENGE</p>
+          <h1 id="hero-title">Refleks robi<br><span>różnicę.</span></h1>
+          <p class="intro">Lewo czy prawo? Ułamek sekundy na decyzję.<br>Sprawdź, kto trzyma tempo na naszej tablicy wyników.</p>
+          <div class="hero-tags"><span>01 / GRAJ</span><span>02 / REAGUJ</span><span>03 / POBIJ REKORD</span></div>
+        </div>
+        <div class="device-card" aria-label="Ilustracja micro:bita ze strzałką w lewo">
+          <div class="device-label"><span>BBC micro:bit</span><span>● ● ●</span></div>
+          <div class="device">
+            <span class="device-button">A</span>
+            <div class="led-grid" aria-hidden="true">
+              <i></i><i></i><i class="on"></i><i></i><i></i>
+              <i></i><i class="on"></i><i></i><i></i><i></i>
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+              <i></i><i class="on"></i><i></i><i></i><i></i>
+              <i></i><i></i><i class="on"></i><i></i><i></i>
+            </div>
+            <span class="device-button">B</span>
+          </div>
+          <div class="device-bottom"><span>← A &nbsp; B →</span><span class="lives">♥ ♥ ♥</span></div>
+        </div>
+      </section>
+
+      <section id="ranking" class="ranking" aria-labelledby="ranking-title">
+        <div class="section-head">
+          <div><p class="eyebrow">TABLICA WYNIKÓW</p><h2 id="ranking-title">Najlepsza dziesiątka<span class="accent">.</span></h2></div>
+          <button id="refresh" class="refresh" type="button"><span aria-hidden="true">↻</span> Odśwież</button>
+        </div>
+        <div class="ranking-meta"><span><span id="connection-dot" class="status-dot muted"></span><span id="connection">Łączenie z rankingiem</span></span><span id="updated">Odświeżanie co 30 s</span></div>
+        <p id="status" class="notice" role="status" aria-live="polite">Pobieramy wyniki…</p>
+        <div class="table-wrap">
+          <table aria-describedby="ranking-note">
+            <thead><tr><th scope="col" class="rank-col">MIEJSCE</th><th scope="col">GRACZ</th><th scope="col" class="score-col">PUNKTY</th><th scope="col" class="date-col">ZAPIS WYNIKU</th></tr></thead>
+            <tbody id="scores"></tbody>
+          </table>
+          <div id="empty" class="empty" hidden><span aria-hidden="true">[ _ ]</span><h3>Tu zaczyna się rywalizacja.</h3><p>Pierwsza rozgrywka otworzy ranking. Powodzenia!</p></div>
+        </div>
+        <p id="ranking-note" class="ranking-note">Jeden gracz, jeden rekord. Przy remisie wygrywa wynik zapisany wcześniej.</p>
+      </section>
+
+      <section id="zasady" class="rules" aria-labelledby="rules-title">
+        <div class="rules-title"><p class="eyebrow">PROSTE ZASADY</p><h2 id="rules-title">Liczy się<br>następna reakcja.</h2></div>
+        <div class="rule"><span class="rule-number">01</span><h3>Wciśnij A + B</h3><p>Uruchom grę na micro:bicie. Każda rozgrywka to nowa szansa na rekord.</p></div>
+        <div class="rule"><span class="rule-number">02</span><h3>Podążaj za strzałką</h3><p>W lewo? Przycisk A. W prawo? Przycisk B. Dobra odpowiedź daje jeden punkt.</p></div>
+        <div class="rule"><span class="rule-number">03</span><h3>Masz trzy szanse</h3><p>Błąd lub spóźnienie kosztuje szansę. Im więcej punktów, tym szybsze tempo.</p></div>
+      </section>
+    </main>
+    <footer><span>microbit/arcade <span class="footer-dim">· projekt akademicki</span></span><span>Mała płytka. Duża rywalizacja. <span class="accent">↗</span></span></footer>
+  </div>
+</body>
+</html>
